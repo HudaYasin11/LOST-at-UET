@@ -1,2 +1,12 @@
 .tmp/
 __pycache__/
+.venv/
+venv/
+
+*.pyc
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
