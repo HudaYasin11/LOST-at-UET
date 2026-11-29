@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>LOST@UET | UET Lahore Campus Explorer & Student Guide</title>
-    <meta name="description" content="Explore UET Lahore with LOST@UET. Discover an interactive campus map with 50 landmarks, physical QR discoveries, student societies directory, and campus quests." />
+    <meta name="description" content="Discover UET Lahore with LOST@UET. Explore an interactive campus map with 50 landmarks, unlock physical QR discoveries, browse student societies, and complete campus quests." />
     <meta name="robots" content="index,follow" />
     <meta name="google-site-verification" content="3JsC-nnDSbMPf4NSrj3ozW1blHKl28gKIvx588zwsms" />
     <link rel="canonical" href="https://lost-at-uet.vercel.app/" />
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lost-at-uet.vercel.app/" />
     <meta property="og:title" content="LOST@UET | UET Lahore Campus Explorer & Student Guide" />
-    <meta property="og:description" content="Explore UET Lahore through an interactive campus map, QR discoveries, quests, and student society guidance." />
+    <meta property="og:description" content="Discover UET Lahore with LOST@UET. Explore an interactive campus map with 50 landmarks, unlock physical QR discoveries, browse student societies, and complete campus quests." />
     <meta property="og:image" content="https://lost-at-uet.vercel.app/cover.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -23,7 +23,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://lost-at-uet.vercel.app/" />
     <meta name="twitter:title" content="LOST@UET | UET Lahore Campus Explorer & Student Guide" />
-    <meta name="twitter:description" content="Explore UET Lahore through an interactive campus map, QR discoveries, quests, and student society guidance." />
+    <meta name="twitter:description" content="Discover UET Lahore with LOST@UET. Explore an interactive campus map with 50 landmarks, unlock physical QR discoveries, browse student societies, and complete campus quests." />
     <meta name="twitter:image" content="https://lost-at-uet.vercel.app/cover.png" />
 
     <!-- Structured Data (JSON-LD) -->
@@ -33,7 +33,7 @@
       "@type": "WebSite",
       "name": "LOST@UET",
       "url": "https://lost-at-uet.vercel.app/",
-      "description": "LOST@UET is a UET Lahore campus explorer with an interactive campus map, QR discoveries, quests, and student society guidance.",
+      "description": "Discover UET Lahore with LOST@UET. Explore an interactive campus map with 50 landmarks, unlock physical QR discoveries, browse student societies, and complete campus quests.",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://lost-at-uet.vercel.app/cover.png",
@@ -291,6 +291,27 @@
             text-decoration: underline;
         }
 
+
+        .seo-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .seo-bullets li {
+            font-size: 12px;
+            color: #d1d5db;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .seo-bullets li strong {
+            color: var(--text-yellow);
+        }
+
     </style>
 </head>
 <body>
@@ -350,33 +371,38 @@
         <!-- PUBLIC SEO INTRO & CAMPUS DIRECTORY -->
         <section class="seo-campus-guide" aria-label="UET Lahore Campus Explorer & Guide">
             <header class="seo-guide-header">
-                <h1 class="seo-title">Explore UET Lahore: Interactive Campus Map & Quest Game</h1>
-                <p class="seo-tagline">Your digital guide to discovering engineering departments, landmarks, and student life across UET Lahore GT Road campus.</p>
+                <h1 class="seo-title">Explore UET Lahore: Campus Map, Quests & Student Guide</h1>
+                <p class="seo-tagline">Your gamified companion to discovering campus landmarks, student societies, and student life across UET GT Road campus.</p>
             </header>
 
             <div class="seo-quick-links">
                 <a href="map.html" class="seo-pill-link">
-                    <i class="fas fa-map-marked-alt"></i>
-                    <span>Campus Map</span>
+                    <span>🗺️</span>
+                    <span>Explore Campus Map</span>
                 </a>
                 <a href="societies.html" class="seo-pill-link">
-                    <i class="fas fa-users"></i>
-                    <span>Societies</span>
+                    <span>🏛️</span>
+                    <span>Browse Student Societies</span>
                 </a>
                 <a href="faq.html" class="seo-pill-link">
-                    <i class="fas fa-question-circle"></i>
-                    <span>Student FAQ</span>
+                    <span>❓</span>
+                    <span>Campus Life FAQ</span>
                 </a>
             </div>
 
             <article class="seo-info-card">
                 <h2>What is LOST@UET?</h2>
-                <p>LOST@UET is a gamified campus exploration platform built by CS students to help freshmen, visitors, and students navigate UET Lahore. Explore <strong>50 campus locations</strong>, scan physical QR codes at landmarks, unlock secret discoveries, and earn XP on the leaderboard.</p>
+                <p>LOST@UET is an interactive campus adventure platform built by UET CS students to help freshmen, visitors, and explorers discover the university:</p>
+                <ul class="seo-bullets">
+                    <li><span>📍</span> <div><strong>50 Campus Locations:</strong> Navigate engineering departments, central libraries, cafes, and sports facilities.</div></li>
+                    <li><span>📷</span> <div><strong>Physical QR Codes:</strong> Scan hidden QR codes installed across campus to unlock discoveries.</div></li>
+                    <li><span>⭐</span> <div><strong>XP & Leaderboard:</strong> Complete riddle-based quests, earn experience points, and level up as a UET Explorer.</div></li>
+                </ul>
             </article>
 
             <article class="seo-info-card">
                 <h2>Campus Exploration & Student Societies</h2>
-                <p>Browse official <a href="societies.html">UET student societies</a> (ACM, IEEE, Debating, Dramatics, and more) or open the <a href="map.html">interactive campus map</a> to preview walking routes to lecture halls, cafes, and central facilities.</p>
+                <p>Connect with campus life! Browse official <a href="societies.html">UET student societies</a> (ACM, IEEE, Debating, Dramatics, and more) or launch the <a href="map.html">interactive campus map</a> to view walking routes and explore landmarks in guest mode.</p>
             </article>
         </section>
 
