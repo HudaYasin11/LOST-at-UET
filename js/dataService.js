@@ -74,11 +74,9 @@ export async function loadGameData() {
             console.log('✅ User authenticated. Discoveries:', appState.user?.discoveries?.length || 0);
             console.log('✅ Completed Quests from DB:', appState.user?.completedQuests || []);
         } else {
-            console.warn('❌ Not authenticated:', userResult.error);
+            console.log('ℹ️ Guest mode: Not authenticated, loading public campus data...');
+            appState.user = null;
             appState.isAuthenticated = false;
-            appState.loading = false;
-            notifyListeners();
-            return { success: false, error: userResult.error || 'Not authenticated' };
         }
         
         const locationsResult = await api.getLocations();

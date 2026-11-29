@@ -3,9 +3,23 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Map - LOST@UET</title>
-    <meta name="description" content="Explore the UET Lahore campus map, preview landmark routes, discover locations, and scan QR codes with LOST@UET." />
-    <meta name="robots" content="noindex,nofollow" />
+    <title>UET Lahore Interactive Campus Map | LOST@UET</title>
+    <meta name="description" content="Explore the interactive UET Lahore campus map. Browse engineering departments, campus landmarks, cafes, and walking routes across UET GT Road campus." />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://lost-at-uet.vercel.app/map.html" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://lost-at-uet.vercel.app/map.html" />
+    <meta property="og:title" content="UET Lahore Interactive Campus Map | LOST@UET" />
+    <meta property="og:description" content="Explore UET Lahore with an interactive campus map. Browse engineering departments, landmarks, cafes, and walking routes." />
+    <meta property="og:image" content="https://lost-at-uet.vercel.app/cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UET Lahore Interactive Campus Map | LOST@UET" />
+    <meta name="twitter:description" content="Explore UET Lahore with an interactive campus map. Browse engineering departments, landmarks, and walking routes." />
+    <meta name="twitter:image" content="https://lost-at-uet.vercel.app/cover.png" />
 
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -142,8 +156,7 @@
             }
         }
     </style>
-    <style>html:not(.auth-ready) body { visibility: hidden; }</style>
-    <script type="module" src="js/route-guard.js"></script>
+
 </head>
 <body class="campus-game">
     <div id="app">
@@ -502,13 +515,12 @@
                 console.log('🔄 Loading data...');
                 
                 const user = await getCurrentUser();
-                if (!user || !user.success) {
-                    console.log('❌ Not authenticated, redirecting...');
-                    window.location.href = 'index.html';
-                    return;
+                const isAuth = user && user.success && user.data;
+                if (isAuth) {
+                    console.log('✅ User authenticated:', user.data?.email);
+                } else {
+                    console.log('👤 Guest Explorer mode active on campus map');
                 }
-
-                console.log('✅ User authenticated:', user.data?.email);
 
                 await loadGameData();
                 const state = getState();
@@ -530,30 +542,33 @@
         function updateHeader() {
             const state = getState();
             const user = state.user;
+            const isAuth = !!user;
             const discoveries = getTotalDiscoveries();
             const total = getTotalLocations();
             const progress = getCompletionPercentage();
 
             if (displayName) {
-                displayName.textContent = user?.name || user?.username || 'Explorer';
+                displayName.textContent = isAuth ? (user?.name || user?.username || 'Explorer') : 'Guest Explorer';
             }
             if (progressBar) {
-                progressBar.style.width = progress + '%';
+                progressBar.style.width = isAuth ? (progress + '%') : '0%';
             }
             if (progressText) {
-                progressText.textContent = `${discoveries}/${total}`;
+                progressText.textContent = isAuth ? `${discoveries}/${total}` : 'Login to save';
             }
         }
 
         
         function updateStats() {
+            const state = getState();
+            const isAuth = !!state.user;
             const xpEl = document.getElementById('mapXP');
             const discoveriesEl = document.getElementById('mapDiscoveries');
             const levelEl = document.getElementById('mapLevel');
 
-            if (xpEl) xpEl.textContent = getTotalXP() + ' XP';
-            if (discoveriesEl) discoveriesEl.textContent = getTotalDiscoveries() + ' Discovered';
-            if (levelEl) levelEl.textContent = 'Level ' + getLevel();
+            if (xpEl) xpEl.textContent = isAuth ? (getTotalXP() + ' XP') : '0 XP';
+            if (discoveriesEl) discoveriesEl.textContent = isAuth ? (getTotalDiscoveries() + ' Discovered') : 'Guest Preview';
+            if (levelEl) levelEl.textContent = isAuth ? ('Level ' + getLevel()) : 'Guest';
         }
 
        
@@ -843,7 +858,14 @@
                     const aerialButton = aerial
                         ? `<button class="btn-outline" onclick="window.openAerialView('${locationId}')">🛰️ VIEW REAL AERIAL ANGLE</button>`
                         : '';
-                    if (isDiscovered) {
+                    const state = getState();
+                    const isAuth = !!state.user;
+                    if (!isAuth) {
+                        actionsEl.innerHTML = `
+                            <button class="btn-yellow" onclick="window.promptGuestSignup('${locationId}')">🔒 SIGN UP TO UNLOCK (+${location.xp || 100} XP)</button>
+                            ${aerialButton}
+                        `;
+                    } else if (isDiscovered) {
                         actionsEl.innerHTML = `
                             <button class="btn-outline" onclick="window.openGoogleMaps()">📍 Open in Google Maps</button>
                             <button class="btn-yellow" onclick="window.startQuestForLocation('${locationId}')">START QUEST</button>
@@ -885,7 +907,17 @@
         // ========================================
         // SCAN QR
         // ========================================
+        window.promptGuestSignup = function(locationId) {
+            const dest = locationId ? `signup.html?redirect=map.html&location=${encodeURIComponent(locationId)}` : 'signup.html?redirect=map.html';
+            window.location.href = dest;
+        };
+
         window.scanQR = function(locationId) {
+            const state = getState();
+            if (!state.user) {
+                window.promptGuestSignup(locationId);
+                return;
+            }
             window.location.href = `qr.html?location=${locationId}`;
         };
 

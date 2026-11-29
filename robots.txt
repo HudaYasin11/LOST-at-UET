@@ -1,12 +1,15 @@
 User-agent: *
+Allow: /
+Allow: /map.html
+Allow: /faq.html
+Allow: /societies.html
+Allow: /cover.png
+
 Disallow: /home.html
-Disallow: /map.html
 Disallow: /quests.html
 Disallow: /discoveries.html
-Disallow: /societies.html
-Disallow: /faq.html
-Disallow: /search.html
 Disallow: /qr.html
+Disallow: /search.html
 Disallow: /location.html
 Disallow: /signup.html
 Disallow: /forgot-password.html
